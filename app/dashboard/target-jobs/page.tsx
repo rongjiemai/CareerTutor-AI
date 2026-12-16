@@ -1,0 +1,3 @@
+import { TargetJobForm } from "@/components/target-job-form";
+
+export default function TargetJobsPage() { return <div className="mx-auto max-w-4xl"><p className="text-sm font-bold text-[#4f6df5]">Your goal</p><h1 className="mt-1 text-3xl font-extrabold tracking-tight">Target jobs</h1><p className="mt-2 text-[#68738a]">CareerTutor uses a real job description as the standard—not a generic career checklist.</p><section className="card mt-8 p-5 sm:p-8"><div className="mb-7"><h2 className="text-xl font-extrabold">Add a target role</h2><p className="mt-1 text-sm text-[#68738a]">You can add multiple roles later. Start with the one you most want next.</p></div><TargetJobForm /></section></div>; }
