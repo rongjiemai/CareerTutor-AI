@@ -14,7 +14,7 @@ export type JobRequirements = {
 };
 
 export type SkillGap = { skill: string; status: "strong" | "weak" | "missing"; evidence: string[]; priority: number };
-export type MatchScore = { overall: number; rationale: string; dimensions: Record<string, number> };
+export type MatchScore = { overall: number; rationale: string; dimensions: Record<string, number>; strengths: string[]; recommendations: string[] };
 export type RoadmapStep = { title: string; skill: string; outcome: string; estimatedHours: number; evidenceRequired: string };
 
 export interface ResumeAnalyzer { analyze(resumeText: string): Promise<ResumeProfile> }

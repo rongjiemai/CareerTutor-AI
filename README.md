@@ -2,7 +2,7 @@
 
 CareerTutor AI helps students compare their real experience with a target job, understand why they are not yet qualified, and turn the gap into a focused learning plan.
 
-Phase 1 includes:
+The production workflow includes:
 
 - Modern responsive landing page
 - Supabase email/password authentication, session refresh, password recovery, and protected dashboard routes
@@ -11,10 +11,13 @@ Phase 1 includes:
 - Persistent target-job capture and profile settings
 - Settings page and reusable loading, error, and empty states
 - Authenticated profile, resume, and target-job API boundaries with validated input
-- Typed boundaries for future AI services
+- Resume text extraction for PDF and DOCX
+- Structured AI resume and job analysis
+- Evidence-based match scoring and skill-gap analysis
+- Persistent personalized roadmaps and progress updates
+- Context-aware AI tutor, honest resume coach, and interview preparation
+- Per-user AI request limits and persisted interaction history
 - PostgreSQL/Supabase schema with Row Level Security
-
-AI analysis is intentionally deferred to Phase 2. Phase 1 uses clearly labeled demo states and never pretends to save or analyze data when Supabase is not configured.
 
 ## Local setup
 
@@ -37,14 +40,16 @@ Open `http://localhost:3000`.
 ```text
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+OPENAI_API_KEY=...
+OPENAI_MODEL=gpt-4o-mini
 ```
 
-Only the public anon key belongs in the browser. Never add a service-role key to a `NEXT_PUBLIC_` variable.
+Only the Supabase publishable/anon key belongs in the browser. `OPENAI_API_KEY` is server-only and must never use a `NEXT_PUBLIC_` prefix. `OPENAI_MODEL` is optional.
 
 4. In Supabase Authentication, enable Email authentication. For local development, set the Site URL to `http://localhost:3000` and add `http://localhost:3000/**` to Redirect URLs. Add the deployed origin later as an allowed redirect URL.
 5. Restart the development server after changing `.env.local`.
 
-The target-job form posts validated data to `POST /api/target-jobs`; the resume flow uploads PDF/DOCX files to the private `resumes` bucket and records their metadata through `POST /api/resumes`. All handlers verify the current Supabase user. Files are limited to 10 MB and owner-folder Storage policies prevent cross-user access. AI parsing remains intentionally deferred.
+The target-job form posts validated data to `POST /api/target-jobs`; the resume flow uploads PDF/DOCX files to the private `resumes` bucket and records their metadata through `POST /api/resumes`. All handlers verify the current Supabase user. Files are limited to 10 MB and owner-folder Storage policies prevent cross-user access.
 
 ## Quality checks
 
@@ -54,22 +59,26 @@ npm run typecheck
 npm run build
 ```
 
-## Planned Phase 2
+## AI workflow
 
-The interfaces in `lib/ai/types.ts` define the next workflow without coupling the UI to a specific model provider:
+The service modules in `lib/ai/modules.ts` implement:
 
-`Resume → Job requirements → Skill gaps → Match score → Personalized roadmap → Tutor`
+`Resume extraction → Resume profile → Job requirements → Skill gaps → Match score → Personalized roadmap → Tutor / Resume Coach / Interview Prep`
 
-No LLM calls or secrets are present in Phase 1.
+Structured outputs are validated with Zod before they are persisted. AI endpoints require authentication, enforce per-user request limits, and never expose the OpenAI key to the browser.
 
 ## Architecture notes
 
 - `app/api/profile/route.ts`: authenticated profile query and update boundary
 - `app/api/resumes/route.ts`: authenticated resume metadata boundary
 - `app/api/target-jobs/route.ts`: authenticated target-job query and mutation boundary
+- `app/api/analysis/route.ts`: end-to-end analysis and roadmap orchestration
+- `app/api/tutor`, `resume-coach`, `interview`: authenticated coaching endpoints
 - `proxy.ts`: session refresh and dashboard route protection
 - `lib/data/contracts.ts`: storage-independent repository contracts
 - `lib/supabase/client.ts`: browser-side Supabase client factory
 - `lib/supabase/server.ts`: cookie-aware server client factory
-- `lib/ai/types.ts`: provider-neutral Phase 2 interfaces only; no model implementation
+- `lib/ai/types.ts`: provider-neutral AI service interfaces
+- `lib/ai/modules.ts`: OpenAI-backed implementations
+- `lib/ai/schemas.ts`: runtime-validated structured output schemas
 - `types/database.ts`: application database row types
