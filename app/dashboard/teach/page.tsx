@@ -1,2 +1,5 @@
-import { AIWorkspace } from "@/components/ai-workspace";
-export default function Page(){return <div className="mx-auto max-w-6xl"><p className="text-sm font-bold text-[#4f6df5]">Personal AI tutor</p><h1 className="mt-1 text-3xl font-extrabold tracking-tight">Teach Me</h1><p className="mt-2 text-[#68738a]">Learn a missing skill through focused explanations, examples, exercises, and quizzes.</p><AIWorkspace endpoint="/api/tutor" label="What do you want to learn?" placeholder="Explain RAG systems at my current level, then give me a practical exercise…" buttonLabel="Create my lesson" suggestions={["Teach me the highest-priority missing skill", "Explain RAG with a small project", "Quiz me on system design"]} /></div>}
+import { VideoTutor } from "@/components/video-tutor";
+
+export default function Page() {
+  return <div className="mx-auto max-w-6xl"><p className="text-sm font-bold text-[#4f6df5]">Personal video tutor</p><h1 className="mt-1 text-3xl font-extrabold tracking-tight">Teach Me</h1><p className="mt-2 text-[#68738a]">Turn a missing skill into a narrated video lesson with examples, practice, and knowledge checks.</p><VideoTutor /></div>;
+}

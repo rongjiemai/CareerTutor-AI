@@ -15,7 +15,7 @@ The production workflow includes:
 - Structured AI resume and job analysis
 - Evidence-based match scoring and skill-gap analysis
 - Persistent personalized roadmaps and progress updates
-- Context-aware AI tutor, honest resume coach, and interview preparation
+- Narrated, animated AI video tutor plus honest resume coaching and interview preparation
 - Per-user AI request limits and persisted interaction history
 - PostgreSQL/Supabase schema with Row Level Security
 
