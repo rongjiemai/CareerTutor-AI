@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BetaNotice } from "@/components/beta-notice";
 import { Logo } from "@/components/logo";
 
 const features = [
@@ -13,6 +14,7 @@ const features = [
 export default function Home() {
   return (
     <main className="overflow-hidden">
+      <BetaNotice />
       <nav className="shell flex h-20 items-center justify-between">
         <Logo />
         <div className="hidden items-center gap-8 text-sm font-semibold md:flex">
