@@ -23,6 +23,7 @@ export function AnalysisWorkbench() {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
   const [hours, setHours] = useState(8);
+  const isDemo = result?.analysis.rationale?.startsWith("[Demo mode]") ?? false;
 
   useEffect(() => {
     fetch("/api/analysis").then(async (response) => {
@@ -52,6 +53,7 @@ export function AnalysisWorkbench() {
       <div className="flex items-end gap-3"><label className="text-xs font-bold text-[#68738a]">Hours / week<input type="number" min={1} max={40} value={hours} onChange={(event) => setHours(Number(event.target.value))} className="mt-1 block w-24 rounded-xl border border-[#dfe5ee] px-3 py-2 text-sm text-[#14213d]" /></label><button type="button" onClick={analyze} disabled={running} className="rounded-xl bg-[#4f6df5] px-5 py-2.5 text-sm font-extrabold text-white disabled:opacity-60">{running ? "Analyzing…" : result ? "Re-analyze" : "Analyze now"}</button></div>
     </section>
     {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</div>}
+    {isDemo && <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-800">Free Demo mode is active. This analysis uses local keyword evidence and does not consume paid API credits.</div>}
     {!result && !error && <section className="card grid min-h-64 place-items-center p-8 text-center"><div><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#eef0ff] text-xl text-[#4f6df5]">◇</span><h2 className="mt-4 text-xl font-extrabold">No analysis yet</h2><p className="mt-2 text-sm text-[#68738a]">Upload a resume, save a target job, then run your first analysis.</p></div></section>}
     {result && <>
       <section className="grid gap-5 xl:grid-cols-[320px_1fr]">
@@ -64,4 +66,3 @@ export function AnalysisWorkbench() {
     </>}
   </div>;
 }
-

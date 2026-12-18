@@ -14,6 +14,15 @@ function getClient() {
 
 const model = () => process.env.OPENAI_MODEL || "gpt-4o-mini";
 
+export function shouldUseDemoFallback(error: unknown) {
+  if (process.env.AI_DEMO_FALLBACK === "false") return false;
+  const status = typeof error === "object" && error !== null && "status" in error ? Number((error as { status?: unknown }).status) : 0;
+  const message = error instanceof Error ? error.message : String(error);
+  return !process.env.OPENAI_API_KEY
+    || /OPENAI_API_KEY|not configured|no credits|credit_balance|insufficient_quota|billing/i.test(message)
+    || (status === 429 && /credit|quota|billing/i.test(message));
+}
+
 export async function structuredOutput<T extends z.ZodType>(
   schema: T,
   name: string,
@@ -44,4 +53,3 @@ export async function textOutput(system: string, user: string) {
   if (!response.output_text) throw new Error("The AI response was empty or refused.");
   return response.output_text;
 }
-

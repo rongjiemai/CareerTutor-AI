@@ -1,5 +1,7 @@
 import { getAuthenticatedContext } from "@/lib/ai/context";
+import { createDemoCareerAnalysis } from "@/lib/ai/demo";
 import { jobAnalyzer, matchScoreCalculator, resumeAnalyzer, roadmapGenerator, skillGapAnalyzer } from "@/lib/ai/modules";
+import { shouldUseDemoFallback } from "@/lib/ai/openai";
 import { extractResumeText } from "@/lib/resume/extract";
 
 async function loadLatest(supabase: NonNullable<Awaited<ReturnType<typeof import("@/lib/supabase/server").createServerSupabaseClient>>>, userId: string) {
@@ -55,22 +57,35 @@ export async function POST(request: Request) {
   try {
     await supabase.from("resumes").update({ status: "processing" }).eq("id", resume.id);
     let profile = resume.parsed_content;
+    let resumeText = profile && typeof profile === "object" ? JSON.stringify(profile) : "";
     if (!profile || typeof profile !== "object") {
       const { data: file, error: downloadError } = await supabase.storage.from("resumes").download(resume.storage_path);
       if (downloadError || !file) throw new Error("Unable to read the uploaded resume.");
-      const text = await extractResumeText(resume.file_name, await file.arrayBuffer());
-      if (text.trim().length < 50) throw new Error("The resume did not contain enough readable text.");
-      profile = await resumeAnalyzer.analyze(text);
+      resumeText = await extractResumeText(resume.file_name, await file.arrayBuffer());
+      if (resumeText.trim().length < 50) throw new Error("The resume did not contain enough readable text.");
     }
 
-    const requirements = job.parsed_requirements && typeof job.parsed_requirements === "object"
-      ? job.parsed_requirements
-      : await jobAnalyzer.analyze(job.description);
-    const gaps = await skillGapAnalyzer.analyze(profile as never, requirements as never);
-    const [score, steps] = await Promise.all([
-      matchScoreCalculator.calculate(profile as never, requirements as never, gaps),
-      roadmapGenerator.generate(gaps, hoursPerWeek),
-    ]);
+    let mode: "ai" | "demo" = "ai";
+    let requirements;
+    let gaps;
+    let score;
+    let steps;
+    try {
+      profile = profile && typeof profile === "object" ? profile : await resumeAnalyzer.analyze(resumeText);
+      requirements = job.parsed_requirements && typeof job.parsed_requirements === "object"
+        ? job.parsed_requirements
+        : await jobAnalyzer.analyze(job.description);
+      gaps = await skillGapAnalyzer.analyze(profile as never, requirements as never);
+      [score, steps] = await Promise.all([
+        matchScoreCalculator.calculate(profile as never, requirements as never, gaps),
+        roadmapGenerator.generate(gaps, hoursPerWeek),
+      ]);
+    } catch (error) {
+      if (!shouldUseDemoFallback(error)) throw error;
+      const demo = createDemoCareerAnalysis(resumeText, { title: job.title, description: job.description }, hoursPerWeek);
+      ({ profile, requirements, gaps, score, steps } = demo);
+      mode = "demo";
+    }
 
     await Promise.all([
       supabase.from("resumes").update({ status: "ready", parsed_content: profile }).eq("id", resume.id),
@@ -112,7 +127,7 @@ export async function POST(request: Request) {
     }))).select("*");
     if (itemsError) throw new Error("Unable to save roadmap steps.");
 
-    return Response.json({ result: { analysis, roadmap, items: items ?? [] } }, { status: 201 });
+    return Response.json({ result: { analysis, roadmap, items: items ?? [] }, mode }, { status: 201 });
   } catch (error) {
     await supabase.from("resumes").update({ status: "error" }).eq("id", resume.id);
     const message = error instanceof Error ? error.message : "Career analysis failed.";

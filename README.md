@@ -42,7 +42,10 @@ NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 OPENAI_API_KEY=...
 OPENAI_MODEL=gpt-4o-mini
+AI_DEMO_FALLBACK=true
 ```
+
+`AI_DEMO_FALLBACK` defaults to enabled. When the OpenAI key is missing or its prepaid credits are exhausted, career analysis and coaching tools automatically switch to clearly labeled, local rule-based Demo responses. Set it to `false` if you prefer API errors instead of fallback results.
 
 Only the Supabase publishable/anon key belongs in the browser. `OPENAI_API_KEY` is server-only and must never use a `NEXT_PUBLIC_` prefix. `OPENAI_MODEL` is optional.
 
