@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+export function Logo({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2.5 font-extrabold tracking-tight" aria-label="CareerTutor AI home">
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#4f6df5] to-[#7c5ce7] text-sm font-black text-white">CT</span>
-      {!compact && <span className="display text-[1.05rem]">CareerTutor <b className="text-[#4f6df5]">AI</b></span>}
+      <span className={`relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl text-sm font-black ${inverse ? "bg-[#d9ff72] text-[#11190f]" : "bg-[#11190f] text-[#d9ff72] after:absolute after:-bottom-3 after:-right-3 after:h-6 after:w-6 after:rounded-full after:bg-[#6f63ed]"}`}>CT</span>
+      {!compact && <span className={`display text-[1.05rem] ${inverse ? "text-white" : "text-[#11190f]"}`}>CareerTutor <b className={inverse ? "text-[#d9ff72]" : "text-[#665be4]"}>AI</b></span>}
     </Link>
   );
 }
