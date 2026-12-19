@@ -3,70 +3,76 @@ import { BetaNotice } from "@/components/beta-notice";
 import { Logo } from "@/components/logo";
 
 const features = [
-  { number: "01", icon: "⌁", title: "Resume signal scan", description: "Turn projects, experience, and skills into an honest evidence map.", tone: "bg-[#d9ff72]" },
-  { number: "02", icon: "◌", title: "Skill gap radar", description: "See exactly which job requirements are strong, weak, or still missing.", tone: "bg-[#dcd5ff]" },
-  { number: "03", icon: "↗", title: "Adaptive roadmap", description: "Follow a focused plan shaped around your timeline and target role.", tone: "bg-[#ffcfb6]" },
-  { number: "04", icon: "▶", title: "Video AI Tutor", description: "Turn a missing skill into a narrated lesson with examples and practice.", tone: "bg-[#bdeee4]" },
-  { number: "05", icon: "◎", title: "Interview studio", description: "Practice the questions your target role is most likely to ask.", tone: "bg-[#ffe68a]" },
-  { number: "06", icon: "✎", title: "Honest resume coach", description: "Strengthen your story without inventing experience you do not have.", tone: "bg-[#cfe1ff]" },
+  { code: "01", icon: "⌁", title: "Resume intelligence", description: "Transform experience and projects into a structured map of your strongest career signals.", span: "lg:col-span-2" },
+  { code: "02", icon: "◎", title: "Gap radar", description: "Pinpoint the skills and proof your target role expects.", span: "" },
+  { code: "03", icon: "↗", title: "Adaptive roadmap", description: "Get a focused plan that recalibrates around your goals, time, and progress.", span: "" },
+  { code: "04", icon: "▶", title: "Video AI Tutor", description: "Turn any missing skill into a guided lesson, example, and practice loop.", span: "lg:col-span-2" },
 ];
 
 const steps = [
-  ["01", "Bring your evidence", "Upload a resume and tell us the role you actually want."],
-  ["02", "See the real gap", "We compare your proof—not just keywords—against the job."],
-  ["03", "Build your next move", "Get a practical path to learn, build, practice, and apply."],
+  ["01", "Connect your profile", "Upload your resume and define the role you want next."],
+  ["02", "Decode the opportunity", "CareerTutor compares your real evidence against the job's highest-value signals."],
+  ["03", "Activate your plan", "Learn, build, practice, and track the moves that close the gap."],
 ];
 
 export default function Home() {
-  return <main className="overflow-hidden bg-[#f5f3ec]">
+  return <main className="tech-page min-h-screen overflow-hidden text-white">
     <BetaNotice />
-    <nav className="shell flex h-20 items-center justify-between">
-      <Logo />
-      <div className="hidden items-center gap-8 text-sm font-bold text-[#596158] md:flex"><a href="#how" className="hover:text-[#11190f]">How it works</a><a href="#features" className="hover:text-[#11190f]">Toolkit</a><a href="#mission" className="hover:text-[#11190f]">Our promise</a></div>
-      <div className="flex items-center gap-3"><Link className="hidden text-sm font-extrabold sm:block" href="/login">Log in</Link><Link className="btn btn-primary min-h-10 px-4 text-sm" href="/signup">Start free</Link></div>
+    <nav className="shell relative z-30 flex h-20 items-center justify-between border-b border-white/[.07]">
+      <Logo inverse />
+      <div className="hidden items-center gap-8 text-sm font-semibold text-slate-400 md:flex">
+        <a href="#how" className="transition hover:text-white">How it works</a>
+        <a href="#features" className="transition hover:text-white">AI workspace</a>
+        <a href="#mission" className="transition hover:text-white">Why CareerTutor</a>
+      </div>
+      <div className="flex items-center gap-3"><Link className="hidden text-sm font-bold text-slate-300 transition hover:text-white sm:block" href="/login">Log in</Link><Link className="tech-button min-h-10 px-4 text-sm" href="/signup">Start free <span>↗</span></Link></div>
     </nav>
 
-    <section className="shell relative overflow-hidden rounded-[32px] bg-[#10170e] px-6 py-16 text-white sm:px-10 lg:px-14 lg:py-20">
-      <div className="absolute -right-32 -top-40 h-[480px] w-[480px] rounded-full border-[72px] border-[#d9ff72]/10" />
-      <div className="absolute bottom-0 left-[45%] h-px w-64 rotate-[-28deg] bg-gradient-to-r from-transparent via-[#d9ff72]/70 to-transparent" />
-      <div className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
-        <div>
-          <p className="mb-6 flex items-center gap-2 text-xs font-black uppercase tracking-[.18em] text-[#d9ff72]"><span className="h-2 w-2 rounded-full bg-[#d9ff72] shadow-[0_0_16px_#d9ff72]" />Career clarity, on demand</p>
-          <h1 className="display max-w-3xl text-5xl font-black leading-[.98] tracking-[-.055em] sm:text-6xl lg:text-7xl">Stop guessing.<br /><span className="text-[#d9ff72]">Build toward</span><br />the role.</h1>
-          <p className="mt-7 max-w-xl text-lg leading-8 text-[#b9c1b6]">CareerTutor turns your resume and target job into a clear, evidence-based learning path—then helps you follow it.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><Link className="btn bg-[#d9ff72] text-[#11190f] shadow-[0_14px_36px_rgba(217,255,114,.18)] hover:-translate-y-0.5" href="/signup">Analyze my career <span aria-hidden>↗</span></Link><a className="btn border-white/20 bg-white/5 text-white hover:bg-white/10" href="#how">See the method</a></div>
-          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-xs font-bold uppercase tracking-wide text-[#899187]"><span>✓ Evidence first</span><span>✓ Free beta</span><span>✓ No fake claims</span></div>
+    <section className="shell relative z-10 grid min-h-[720px] items-center gap-16 py-20 lg:grid-cols-[1.03fr_.97fr] lg:py-24">
+      <div className="hero-orb -left-72 -top-40 bg-[#5b5ff7]/25" />
+      <div className="hero-orb -right-64 top-10 bg-[#16d9e3]/15" />
+      <div className="relative">
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[.06] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.18em] text-cyan-300"><span className="status-dot" /> AI career intelligence · Online</div>
+        <h1 className="display max-w-3xl text-5xl font-black leading-[.96] tracking-[-.06em] sm:text-6xl lg:text-[5.25rem]">Your career path,<br /><span className="tech-gradient-text">decoded by AI.</span></h1>
+        <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">Turn your resume and target job into a precise skill map, evidence score, and personalized learning system.</p>
+        <div className="mt-9 flex flex-wrap gap-3"><Link className="tech-button" href="/signup">Analyze my career <span>↗</span></Link><a className="tech-button-secondary" href="#how"><span className="text-cyan-300">▶</span> See how it works</a></div>
+        <div className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4 text-center sm:text-left">
+          {[["06","AI modules"],["100%","Free beta"],["24/7","Guidance"]].map(([value,label])=><div key={label} className="px-3 first:pl-0"><b className="block text-lg text-white">{value}</b><span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</span></div>)}
         </div>
+      </div>
 
-        <div className="relative mx-auto w-full max-w-[520px]">
-          <div className="absolute -inset-4 rotate-3 rounded-[30px] border border-[#d9ff72]/20 bg-[#d9ff72]/5" />
-          <div className="relative rounded-[26px] border border-white/15 bg-[#1b2518]/95 p-5 shadow-2xl backdrop-blur sm:p-7">
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5"><div><p className="text-[10px] font-black uppercase tracking-[.2em] text-[#8d9989]">Target trajectory</p><h2 className="mt-2 text-xl font-black">AI Software Engineer</h2></div><span className="rounded-full bg-[#d9ff72] px-3 py-1.5 text-xs font-black text-[#11190f]">68% ready</span></div>
-            <div className="relative mt-7 grid place-items-center py-2">
-              <div className="grid h-44 w-44 place-items-center rounded-full border border-dashed border-[#d9ff72]/30 bg-[radial-gradient(circle,#263421_0,transparent_68%)]">
-                <div className="grid h-28 w-28 place-items-center rounded-full border-[10px] border-[#d9ff72] border-r-white/10 text-center shadow-[0_0_35px_rgba(217,255,114,.14)]"><span><b className="block text-3xl font-black">68</b><span className="text-[10px] font-bold uppercase text-[#9ba397]">match</span></span></div>
+      <div className="relative mx-auto w-full max-w-[560px]">
+        <div className="absolute inset-8 rounded-full bg-cyan-400/20 blur-[90px]" />
+        <div className="tech-panel relative p-1.5">
+          <div className="flex items-center justify-between border-b border-white/[.08] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500"><div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-[#ff668c]" /><span className="h-2 w-2 rounded-full bg-[#ffc85c]" /><span className="h-2 w-2 rounded-full bg-[#35e6c4]" /></div><span>Career intelligence / live</span><span className="text-cyan-300">●</span></div>
+          <div className="p-5 sm:p-7">
+            <div className="flex items-start justify-between gap-4"><div><p className="tech-label">Target trajectory</p><h2 className="mt-2 text-xl font-bold">AI Software Engineer</h2></div><span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-bold text-cyan-300">↑ 12% this month</span></div>
+            <div className="mt-7 grid gap-5 sm:grid-cols-[170px_1fr] sm:items-center">
+              <div className="relative mx-auto grid h-40 w-40 place-items-center rounded-full border border-cyan-300/20 bg-[radial-gradient(circle,rgba(34,211,238,.12),transparent_65%)]">
+                <div className="absolute inset-3 animate-[spin_18s_linear_infinite] rounded-full border border-dashed border-violet-400/30" />
+                <div className="grid h-28 w-28 place-items-center rounded-full border-[7px] border-cyan-300 border-r-violet-500 border-b-white/10 text-center shadow-[0_0_35px_rgba(34,211,238,.2)]"><span><b className="block text-3xl font-black">68%</b><span className="text-[9px] font-bold uppercase tracking-widest text-slate-500">match score</span></span></div>
               </div>
-              <span className="absolute right-[9%] top-[12%] rounded-full border border-white/10 bg-[#222c20] px-3 py-2 text-[10px] font-bold text-[#c9d0c6]">Python ✓</span>
-              <span className="absolute bottom-[9%] left-[4%] rounded-full border border-white/10 bg-[#222c20] px-3 py-2 text-[10px] font-bold text-[#c9d0c6]">RAG +12%</span>
+              <div className="space-y-3">{[["Python systems","92%"],["ML fundamentals","76%"],["RAG architecture","41%"]].map(([skill,value])=><div key={skill}><div className="mb-1.5 flex justify-between text-xs"><span className="text-slate-400">{skill}</span><b className="text-slate-200">{value}</b></div><div className="h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-300" style={{width:value}} /></div></div>)}</div>
             </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl bg-white/[.06] p-4"><p className="text-[10px] font-black uppercase tracking-wider text-[#8d9989]">Strong signal</p><p className="mt-2 text-sm font-extrabold">Backend systems</p></div><div className="rounded-2xl bg-[#d9ff72] p-4 text-[#11190f]"><p className="text-[10px] font-black uppercase tracking-wider opacity-60">Next move</p><p className="mt-2 text-sm font-extrabold">Deploy a RAG project ↗</p></div></div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2"><div className="tech-tile"><p className="tech-label">Strongest signal</p><p className="mt-2 text-sm font-bold">Backend engineering</p><span className="mt-3 inline-flex text-xs text-emerald-300">● Verified evidence</span></div><div className="tech-tile border-cyan-300/20 bg-cyan-300/[.06]"><p className="tech-label text-cyan-300">Highest impact move</p><p className="mt-2 text-sm font-bold">Deploy a RAG system</p><span className="mt-3 inline-flex text-xs text-cyan-300">+12% readiness ↗</span></div></div>
           </div>
         </div>
+        <div className="absolute -left-5 top-24 hidden rounded-xl border border-violet-300/20 bg-[#11162b]/90 px-3 py-2 text-[10px] font-bold text-violet-200 shadow-xl backdrop-blur md:block">◆ Evidence mapped</div>
+        <div className="absolute -right-5 bottom-24 hidden rounded-xl border border-cyan-300/20 bg-[#11162b]/90 px-3 py-2 text-[10px] font-bold text-cyan-200 shadow-xl backdrop-blur md:block">↗ Roadmap ready</div>
       </div>
     </section>
 
-    <section id="how" className="shell py-24 lg:py-32">
-      <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><div><p className="eyebrow">The path, not the noise</p><h2 className="mt-4 text-4xl font-black tracking-[-.04em] sm:text-5xl">From “Am I ready?” to “Here’s my next move.”</h2><p className="mt-5 max-w-md leading-7 text-[#697067]">A simple loop that keeps every course, project, and practice session connected to the job you want.</p></div><div className="relative space-y-3 before:absolute before:bottom-10 before:left-7 before:top-10 before:w-px before:bg-[#c9cec5]">{steps.map(([number,title,description],index)=><article key={number} className={`relative flex gap-5 rounded-[24px] border border-[#d8dbd2] p-6 ${index === 1 ? "bg-[#10170e] text-white lg:translate-x-8" : "bg-[#fbfaf6]"}`}><span className={`relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full text-sm font-black ${index === 1 ? "bg-[#d9ff72] text-[#11190f]" : "bg-[#e7e5dc] text-[#11190f]"}`}>{number}</span><div><h3 className="text-xl font-black">{title}</h3><p className={`mt-2 leading-7 ${index === 1 ? "text-[#abb4a8]" : "text-[#697067]"}`}>{description}</p></div></article>)}</div></div>
+    <section id="how" className="relative z-10 border-y border-white/[.07] bg-white/[.018] py-24 lg:py-32">
+      <div className="shell"><div className="mx-auto max-w-3xl text-center"><p className="tech-label text-cyan-300">Signal → strategy → progress</p><h2 className="mt-4 text-4xl font-black tracking-[-.04em] sm:text-5xl">A smarter loop for career growth.</h2><p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">CareerTutor replaces generic advice with a system grounded in your evidence and the role you actually want.</p></div><div className="relative mt-16 grid gap-4 lg:grid-cols-3">{steps.map(([number,title,description],index)=><article key={number} className="tech-panel group relative p-7"><div className="absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/0 to-transparent transition group-hover:via-cyan-300/70" /><div className="flex items-center justify-between"><span className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[.04] font-mono text-xs font-bold text-cyan-300">{number}</span><span className="text-xs text-slate-700">0{index + 1} / 03</span></div><h3 className="mt-8 text-xl font-bold">{title}</h3><p className="mt-3 leading-7 text-slate-400">{description}</p></article>)}</div></div>
     </section>
 
-    <section id="features" className="bg-[#10170e] py-24 text-white lg:py-32">
-      <div className="shell"><div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p className="text-xs font-black uppercase tracking-[.18em] text-[#d9ff72]">Your career operating system</p><h2 className="mt-4 max-w-2xl text-4xl font-black tracking-[-.04em] sm:text-5xl">One workspace.<br />Every next step.</h2></div><p className="max-w-sm leading-7 text-[#9aa396]">Designed to move you from evidence to action—without generic advice or random course collecting.</p></div><div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{features.map((feature)=><article key={feature.title} className="group rounded-[26px] border border-white/10 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/25"><div className="flex items-center justify-between"><span className={`grid h-12 w-12 place-items-center rounded-2xl text-lg font-black text-[#11190f] ${feature.tone}`}>{feature.icon}</span><span className="text-xs font-black text-[#5f695c]">{feature.number}</span></div><h3 className="mt-7 text-xl font-black">{feature.title}</h3><p className="mt-3 leading-7 text-[#9da69a]">{feature.description}</p><span className="mt-6 inline-flex text-sm font-black text-[#d9ff72] opacity-0 transition group-hover:opacity-100">Explore feature ↗</span></article>)}</div></div>
+    <section id="features" className="shell relative z-10 py-24 lg:py-32">
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p className="tech-label text-violet-300">Career operating system</p><h2 className="mt-4 max-w-2xl text-4xl font-black tracking-[-.04em] sm:text-5xl">One intelligent workspace.<br /><span className="text-slate-500">Every next move.</span></h2></div><p className="max-w-sm leading-7 text-slate-400">A connected toolkit that turns career uncertainty into measurable progress.</p></div>
+      <div className="mt-14 grid gap-4 lg:grid-cols-3">{features.map((feature)=><article key={feature.title} className={`tech-panel group min-h-64 overflow-hidden p-7 ${feature.span}`}><div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/0 blur-3xl transition group-hover:bg-violet-500/20" /><div className="relative flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan-300/20 bg-cyan-300/[.07] text-lg text-cyan-300">{feature.icon}</span><span className="font-mono text-[10px] tracking-widest text-slate-600">MODULE_{feature.code}</span></div><h3 className="relative mt-8 text-2xl font-bold">{feature.title}</h3><p className="relative mt-3 max-w-lg leading-7 text-slate-400">{feature.description}</p><span className="relative mt-7 inline-flex text-sm font-bold text-cyan-300">Explore module ↗</span></article>)}</div>
     </section>
 
-    <section id="mission" className="shell py-20 lg:py-28">
-      <div className="relative overflow-hidden rounded-[32px] bg-[#d9ff72] px-7 py-16 text-[#11190f] sm:px-14 lg:py-20"><div className="absolute -right-24 -top-24 h-64 w-64 rounded-full border-[45px] border-[#11190f]/10" /><p className="text-xs font-black uppercase tracking-[.18em]">Our promise</p><h2 className="relative mt-4 max-w-4xl text-4xl font-black tracking-[-.045em] sm:text-5xl lg:text-6xl">Your target job should shape what you learn next.</h2><div className="relative mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><p className="max-w-2xl text-lg leading-8 text-[#35412f]">CareerTutor turns job requirements into an honest plan—so your time creates proof, confidence, and momentum.</p><Link href="/signup" className="btn shrink-0 bg-[#11190f] text-white">Build my path ↗</Link></div></div>
-    </section>
+    <section id="mission" className="shell relative z-10 pb-24 lg:pb-32"><div className="tech-panel overflow-hidden px-7 py-16 text-center sm:px-14 lg:py-20"><div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(34,211,238,.2),transparent_45%)]" /><div className="absolute inset-0 tech-grid opacity-40" /><div className="relative"><p className="tech-label text-cyan-300">Your next role is a system to solve</p><h2 className="mx-auto mt-5 max-w-4xl text-4xl font-black tracking-[-.05em] sm:text-5xl lg:text-6xl">Stop collecting advice.<br /><span className="tech-gradient-text">Start building proof.</span></h2><p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">Know what matters, what is missing, and exactly what to do next.</p><Link href="/signup" className="tech-button mt-9">Build my career system <span>↗</span></Link></div></div></section>
 
-    <footer className="border-t border-[#d8dbd2] py-8"><div className="shell flex flex-col items-center justify-between gap-4 text-sm text-[#697067] sm:flex-row"><Logo /><p>© 2026 CareerTutor AI · Public beta</p></div></footer>
+    <footer className="border-t border-white/[.07] py-8"><div className="shell flex flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row"><Logo inverse /><p>© 2026 CareerTutor AI · Public beta</p></div></footer>
   </main>;
 }
