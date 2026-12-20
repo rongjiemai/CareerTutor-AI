@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { BetaNotice } from "@/components/beta-notice";
 import { Logo } from "@/components/logo";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { createClient } from "@/lib/supabase/client";
 
 const nav = [
@@ -43,7 +44,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <div className="lg:col-start-2">
       <header className="flex h-[76px] items-center justify-between border-b border-[#dbe2ee] bg-white/75 px-5 backdrop-blur-xl sm:px-8">
         <div className="flex items-center gap-3"><p className="hidden text-sm font-bold text-[#64748b] sm:block">Career intelligence workspace</p><BetaNotice compact /></div>
-        <div className="flex items-center gap-3"><button type="button" onClick={signOut} className="text-xs font-extrabold text-[#64748b] hover:text-[#0a1020]">Sign out</button><span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#5865f2] to-[#22d3ee] text-sm font-black text-white shadow-[0_6px_18px_rgba(88,101,242,.2)]">AM</span></div>
+        <div className="flex items-center gap-3"><LanguageSwitcher compact /><button type="button" onClick={signOut} className="text-xs font-extrabold text-[#64748b] hover:text-[#0a1020]">Sign out</button><span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#5865f2] to-[#22d3ee] text-sm font-black text-white shadow-[0_6px_18px_rgba(88,101,242,.2)]">AM</span></div>
       </header>
       <main className="p-5 sm:p-8 lg:p-10">{children}</main>
     </div>

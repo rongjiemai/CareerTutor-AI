@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { BetaNotice } from "@/components/beta-notice";
 import { Logo } from "@/components/logo";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return <main className="grid min-h-screen bg-[#f3f6fb] lg:grid-cols-[1.05fr_.95fr]">
     <section className="relative flex flex-col overflow-hidden px-6 py-7 sm:px-12">
       <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#5865f2]/10 blur-3xl" />
-      <div className="relative flex flex-wrap items-center justify-between gap-3"><Logo /><BetaNotice compact /></div>
+      <div className="relative flex flex-wrap items-center justify-between gap-3"><Logo /><div className="flex items-center gap-2"><LanguageSwitcher compact /><BetaNotice compact /></div></div>
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-14">
         <p className="mb-4 text-xs font-black uppercase tracking-[.16em] text-[#5865f2]">Career intelligence access</p>
         <h1 className="text-4xl font-black tracking-[-.04em] sm:text-5xl">{title}</h1>
