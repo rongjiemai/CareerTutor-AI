@@ -67,11 +67,21 @@ a { color: inherit; text-decoration: none; }
 .career-avatar-speaking { animation: career-speaking 1.6s ease-in-out infinite; }
 .career-talk { animation: career-talk .34s ease-in-out infinite alternate; }
 .career-wave { transform-origin: bottom; animation: career-wave .65s ease-in-out infinite alternate; }
+.tutor-motion-float { animation: career-float 5s ease-in-out infinite; }
+.tutor-motion-orbit { animation: tutor-orbit 6s ease-in-out infinite; }
+.tutor-motion-pulse { animation: tutor-pulse 2.2s ease-in-out infinite; }
+.tutor-motion-calm { animation: none; }
+.tutor-scene-sunrise { background: linear-gradient(180deg, rgba(238,248,252,.9), rgba(237,211,184,.72)); }
+.tutor-scene-aurora { background: linear-gradient(145deg, rgba(211,201,255,.9), rgba(180,241,231,.84), rgba(130,204,231,.82)); }
+.tutor-scene-focus { background: linear-gradient(155deg, #111b35, #263a5c 58%, #287a91); }
+.tutor-scene-focus > div:last-child { background: rgba(255,255,255,.9); }
 @keyframes career-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes career-blink { 0%,45%,48%,100% { transform: scaleY(1); } 46%,47% { transform: scaleY(.08); } }
 @keyframes career-speaking { 0%,100% { transform: translateY(0) rotate(-.35deg); } 50% { transform: translateY(-5px) rotate(.35deg); } }
 @keyframes career-talk { from { transform: translateX(-50%) scaleY(.55); } to { transform: translateX(-50%) scaleY(1.2); } }
 @keyframes career-wave { from { transform: scaleY(.45); opacity: .65; } to { transform: scaleY(1.15); opacity: 1; } }
+@keyframes tutor-orbit { 0%,100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(7px) rotate(1deg); } 50% { transform: translateY(-8px) rotate(0); } 75% { transform: translateX(-7px) rotate(-1deg); } }
+@keyframes tutor-pulse { 0%,100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(42,168,223,0)); } 50% { transform: scale(1.025); filter: drop-shadow(0 10px 22px rgba(42,168,223,.36)); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 @media (max-width: 760px) {

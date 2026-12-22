@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
+import { defaultTutorPreferences, loadTutorPreferences, type TutorMotion, type TutorPreferences } from "@/lib/tutor-preferences";
 
 type Lesson = { lesson: string; example?: string; exercise: string; quiz: string[]; nextStep?: string };
 type Slide = { eyebrow: string; title: string; body: string; bullets?: string[]; marker: string };
@@ -24,20 +25,23 @@ function buildSlides(topic: string, lesson: Lesson): Slide[] {
 
 function narrationFor(slide: Slide) { return [slide.title, slide.body, ...(slide.bullets ?? [])].join(". "); }
 
-function speak(text: string, language: string, onEnd?: () => void) {
+function speak(text: string, language: string, preferences: TutorPreferences, onEnd?: () => void) {
   if (!("speechSynthesis" in window)) { onEnd?.(); return; }
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = language;
-  utterance.rate = 0.95;
-  utterance.voice = window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())) ?? null;
+  utterance.rate = preferences.rate;
+  utterance.pitch = preferences.pitch;
+  utterance.voice = window.speechSynthesis.getVoices().find((voice) => voice.voiceURI === preferences.voiceURI)
+    ?? window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase()))
+    ?? null;
   utterance.onend = () => onEnd?.();
   utterance.onerror = () => onEnd?.();
   window.speechSynthesis.speak(utterance);
 }
 
-function TutorAvatar({ speaking }: { speaking: boolean }) {
-  return <div className={`relative mx-auto h-[310px] w-[230px] ${speaking ? "career-avatar-speaking" : "career-guide-float"}`}>
+function TutorAvatar({ speaking, motion }: { speaking: boolean; motion: TutorMotion }) {
+  return <div className={`relative mx-auto h-[310px] w-[230px] ${speaking ? "career-avatar-speaking" : `tutor-motion-${motion}`}`}>
     <div className="absolute inset-x-5 bottom-2 h-6 rounded-full bg-[#1688bd]/20 blur-xl" />
     <div className="absolute left-1/2 top-6 h-40 w-36 -translate-x-1/2 rounded-[48%_48%_44%_44%] bg-gradient-to-b from-[#e2ad8d] to-[#bd7f64] shadow-[0_22px_45px_rgba(58,44,38,.2)]">
       <div className="absolute -left-3 -right-3 -top-6 h-24 rounded-[50%_50%_34%_34%] bg-[#172238]" />
@@ -64,20 +68,28 @@ export function VideoTutor() {
   const [answer, setAnswer] = useState("");
   const [asking, setAsking] = useState(false);
   const [listening, setListening] = useState(false);
+  const [preferences, setPreferences] = useState<TutorPreferences>(defaultTutorPreferences);
   const player = useRef<HTMLDivElement>(null);
   const slides = useMemo(() => lesson ? buildSlides(topic, lesson) : [], [lesson, topic]);
   const slide = slides[current];
 
   useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setPreferences(loadTutorPreferences()));
+    const sync = (event: Event) => setPreferences((event as CustomEvent<TutorPreferences>).detail);
+    window.addEventListener("career-tutor-preferences", sync);
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener("career-tutor-preferences", sync); };
+  }, []);
+
+  useEffect(() => {
     if (!playing || !slide) return;
     const advance = () => current < slides.length - 1 ? setCurrent((value) => value + 1) : setPlaying(false);
-    if (narration) speak(narrationFor(slide), speechLocale, advance);
+    if (narration) speak(narrationFor(slide), speechLocale, preferences, advance);
     else {
       const timer = setTimeout(advance, Math.max(5_000, narrationFor(slide).split(/\s+/).length * 350));
       return () => clearTimeout(timer);
     }
     return () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
-  }, [current, narration, playing, slide, slides.length, speechLocale]);
+  }, [current, narration, playing, preferences, slide, slides.length, speechLocale]);
 
   async function generate() {
     if (!prompt.trim()) return;
@@ -101,7 +113,7 @@ export function VideoTutor() {
       if (!response.ok) throw new Error(body.error || "Unable to answer right now.");
       const reply = typeof body.response === "string" ? body.response : body.response?.lesson;
       const text = typeof reply === "string" ? reply : "Let's break that into a smaller step and connect it to the example on the board.";
-      setAnswer(text); if (narration) speak(text, speechLocale); setQuestion("");
+      setAnswer(text); if (narration) speak(text, speechLocale, preferences); setQuestion("");
     } catch (caught) { setAnswer(caught instanceof Error ? caught.message : "Unable to answer right now."); }
     finally { setAsking(false); }
   }
@@ -135,7 +147,7 @@ export function VideoTutor() {
           </div>
         </section>
 
-        <aside className="career-guide-stage relative m-3 flex min-h-[430px] flex-col overflow-hidden rounded-[28px] border border-[#a9d5ee] p-5 xl:ms-0"><div className="absolute inset-0 career-grid-soft opacity-50" /><div className="relative flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.14em] text-[#1688bd]">{t("tutorOnline")}</span><span className="status-dot" /></div><div className="relative my-auto"><TutorAvatar speaking={busy} /></div><div className="relative rounded-[20px] border border-white/80 bg-white/75 p-4 shadow-lg backdrop-blur-xl"><p className="text-xs font-black text-[#142137]">{busy ? "Nova is speaking…" : "Ask Nova anything"}</p><p className="mt-1 text-xs leading-5 text-[#617187]">{answer || "I’ll explain the concept, show an example, and help you turn it into proof for your career."}</p></div></aside>
+        <aside className={`career-guide-stage tutor-scene-${preferences.scene} relative m-3 flex min-h-[430px] flex-col overflow-hidden rounded-[28px] border border-[#a9d5ee] p-5 xl:ms-0`}><div className="absolute inset-0 career-grid-soft opacity-50" /><div className="relative flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.14em] text-[#1688bd]">{t("tutorOnline")}</span><span className="status-dot" /></div><div className="relative my-auto"><TutorAvatar speaking={busy} motion={preferences.motion} /></div><div className="relative rounded-[20px] border border-white/80 bg-white/75 p-4 shadow-lg backdrop-blur-xl"><p className="text-xs font-black text-[#142137]">{busy ? "Nova is speaking…" : "Ask Nova anything"}</p><p className="mt-1 text-xs leading-5 text-[#617187]">{answer || "I’ll explain the concept, show an example, and help you turn it into proof for your career."}</p></div></aside>
       </div>
     </section>
 
