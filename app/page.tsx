@@ -24,6 +24,7 @@ export default function Home() {
         <a href="#how" className="transition hover:text-white">{t("how")}</a>
         <a href="#features" className="transition hover:text-white">{t("workspace")}</a>
         <a href="#mission" className="transition hover:text-white">{t("why")}</a>
+        <Link href="/pricing" className="transition hover:text-white">Pricing</Link>
       </div>
       <div className="flex items-center gap-2"><LanguageSwitcher dark compact /><Link className="hidden text-sm font-bold text-slate-300 transition hover:text-white sm:block" href="/login">{t("login")}</Link><Link className="tech-button min-h-10 px-4 text-sm" href="/signup">{t("start")} <span>↗</span></Link></div>
     </nav>
@@ -71,6 +72,6 @@ export default function Home() {
 
     <section id="mission" className="shell relative z-10 pb-24 lg:pb-32"><div className="tech-panel overflow-hidden px-7 py-16 text-center sm:px-14 lg:py-20"><div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(34,211,238,.2),transparent_45%)]" /><div className="absolute inset-0 tech-grid opacity-40" /><div className="relative"><p className="tech-label text-cyan-300">{t("operating")}</p><h2 className="mx-auto mt-5 max-w-4xl text-4xl font-black tracking-[-.05em] sm:text-5xl lg:text-6xl">{t("proofTitle")}</h2><p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">{t("proofBody")}</p><Link href="/signup" className="tech-button mt-9">{t("buildSystem")} <span>↗</span></Link></div></div></section>
 
-    <footer className="border-t border-white/[.07] py-8"><div className="shell flex flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row"><Logo inverse /><p>© 2026 CareerTutor AI · Public beta</p></div></footer>
+    <footer className="border-t border-white/[.07] py-8"><div className="shell flex flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row"><Logo inverse /><div className="flex items-center gap-5"><Link href="/pricing" className="transition hover:text-white">Pricing</Link><p>© 2026 CareerTutor AI · Public beta</p></div></div></footer>
   </main>;
 }

@@ -11,6 +11,7 @@ const nav = [
   ["⌂", "Home", "/dashboard"], ["▤", "Resume", "/dashboard/resume"], ["◎", "Jobs", "/dashboard/target-jobs"],
   ["◇", "Analysis", "/dashboard/analysis"], ["↗", "Roadmap", "/dashboard/roadmap"], ["▶", "Tutor", "/dashboard/teach"],
   ["✎", "Coach", "/dashboard/coach"], ["◉", "Interview", "/dashboard/interview"], ["⚙", "Settings", "/dashboard/settings"],
+  ["$", "Plan", "/dashboard/billing"],
 ] as const;
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
