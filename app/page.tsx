@@ -26,7 +26,7 @@ export default function Home() {
         <a href="#mission" className="transition hover:text-white">{t("why")}</a>
         <Link href="/pricing" className="transition hover:text-white">Pricing</Link>
       </div>
-      <div className="flex items-center gap-2"><LanguageSwitcher dark compact /><Link className="hidden text-sm font-bold text-slate-300 transition hover:text-white sm:block" href="/login">{t("login")}</Link><Link className="tech-button min-h-10 px-4 text-sm" href="/signup">{t("start")} <span>↗</span></Link></div>
+      <div className="flex items-center gap-2"><div className="hidden sm:block"><LanguageSwitcher dark compact /></div><Link className="hidden text-sm font-bold text-slate-300 transition hover:text-white lg:block" href="/login">{t("login")}</Link><Link className="tech-button min-h-10 px-4 text-sm" href="/pricing"><span className="sm:hidden">Subscribe</span><span className="hidden sm:inline">Subscribe · $9/mo</span> <span>→</span></Link></div>
     </nav>
 
     <section className="shell relative z-10 grid min-h-[720px] items-center gap-16 py-20 lg:grid-cols-[1.03fr_.97fr] lg:py-24">
@@ -36,7 +36,7 @@ export default function Home() {
         <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[.06] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.18em] text-cyan-300"><span className="status-dot" /> {t("online")}</div>
         <h1 className="display max-w-3xl text-5xl font-black leading-[.96] tracking-[-.06em] sm:text-6xl lg:text-[5.25rem]">{t("hero1")}<br /><span className="tech-gradient-text">{t("hero2")}</span></h1>
         <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">{t("heroBody")}</p>
-        <div className="mt-9 flex flex-wrap gap-3"><Link className="tech-button" href="/signup">{t("analyze")} <span>↗</span></Link><a className="tech-button-secondary" href="#how"><span className="text-cyan-300">▶</span> {t("seeHow")}</a></div>
+        <div className="mt-9 flex flex-wrap gap-3"><Link className="tech-button" href="/signup">{t("analyze")} <span>↗</span></Link><Link className="tech-button-secondary" href="/pricing"><span className="text-cyan-300">✦</span> View plans</Link><a className="tech-button-secondary" href="#how"><span className="text-cyan-300">▶</span> {t("seeHow")}</a></div>
         <div className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4 text-center sm:text-left">
           {[["06",t("aiModules")],["100%",t("freeBeta")],["24/7",t("guidance")]].map(([value,label])=><div key={label} className="px-3 first:pl-0"><b className="block text-lg text-white">{value}</b><span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</span></div>)}
         </div>

@@ -45,7 +45,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <div className="min-w-0 lg:col-start-2">
       <header className="hidden h-[78px] items-center justify-between px-7 lg:flex xl:px-10">
         <div className="flex items-center gap-3"><p className="text-sm font-extrabold text-[#50627a]">CareerTutor workspace</p><BetaNotice compact /></div>
-        <div className="flex items-center gap-3"><LanguageSwitcher /><button type="button" onClick={signOut} className="rounded-xl px-3 py-2 text-xs font-extrabold text-[#53657b] transition hover:bg-white/70 hover:text-[#1688bd]">Sign out</button><span className="status-dot" /></div>
+        <div className="flex items-center gap-3"><Link href="/pricing" className="rounded-full bg-[#2aa8df] px-4 py-2 text-xs font-black text-white shadow-[0_8px_22px_rgba(42,168,223,.24)] transition hover:-translate-y-0.5">Upgrade · $9/mo</Link><LanguageSwitcher /><button type="button" onClick={signOut} className="rounded-xl px-3 py-2 text-xs font-extrabold text-[#53657b] transition hover:bg-white/70 hover:text-[#1688bd]">Sign out</button><span className="status-dot" /></div>
       </header>
       <main className="p-4 sm:p-6 lg:px-7 lg:pb-8 lg:pt-0 xl:px-10">{children}</main>
     </div>
