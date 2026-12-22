@@ -1,7 +1,9 @@
 export type TutorMotion = "float" | "orbit" | "pulse" | "calm";
 export type TutorScene = "sunrise" | "aurora" | "focus";
+export type TutorCharacter = "nova" | "atlas" | "mira" | "echo";
 
 export type TutorPreferences = {
+  character: TutorCharacter;
   motion: TutorMotion;
   scene: TutorScene;
   voiceURI: string;
@@ -12,6 +14,7 @@ export type TutorPreferences = {
 export const tutorPreferencesKey = "careerTutorPreferences";
 
 export const defaultTutorPreferences: TutorPreferences = {
+  character: "nova",
   motion: "float",
   scene: "sunrise",
   voiceURI: "",
@@ -24,6 +27,7 @@ export function loadTutorPreferences(): TutorPreferences {
   try {
     const saved = JSON.parse(window.localStorage.getItem(tutorPreferencesKey) ?? "{}") as Partial<TutorPreferences>;
     return {
+      character: ["nova", "atlas", "mira", "echo"].includes(saved.character ?? "") ? saved.character as TutorCharacter : defaultTutorPreferences.character,
       motion: ["float", "orbit", "pulse", "calm"].includes(saved.motion ?? "") ? saved.motion as TutorMotion : defaultTutorPreferences.motion,
       scene: ["sunrise", "aurora", "focus"].includes(saved.scene ?? "") ? saved.scene as TutorScene : defaultTutorPreferences.scene,
       voiceURI: typeof saved.voiceURI === "string" ? saved.voiceURI : "",

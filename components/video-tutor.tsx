@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
-import { defaultTutorPreferences, loadTutorPreferences, type TutorMotion, type TutorPreferences } from "@/lib/tutor-preferences";
+import { defaultTutorPreferences, loadTutorPreferences, type TutorCharacter, type TutorMotion, type TutorPreferences } from "@/lib/tutor-preferences";
 
 type Lesson = { lesson: string; example?: string; exercise: string; quiz: string[]; nextStep?: string };
 type Slide = { eyebrow: string; title: string; body: string; bullets?: string[]; marker: string };
@@ -32,23 +32,33 @@ function speak(text: string, language: string, preferences: TutorPreferences, on
   utterance.lang = language;
   utterance.rate = preferences.rate;
   utterance.pitch = preferences.pitch;
+  const languageVoices = window.speechSynthesis.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase()));
+  const characterVoiceIndex = { nova: 0, atlas: 1, mira: 2, echo: 3 }[preferences.character];
   utterance.voice = window.speechSynthesis.getVoices().find((voice) => voice.voiceURI === preferences.voiceURI)
-    ?? window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase()))
+    ?? languageVoices[characterVoiceIndex % Math.max(languageVoices.length, 1)]
     ?? null;
   utterance.onend = () => onEnd?.();
   utterance.onerror = () => onEnd?.();
   window.speechSynthesis.speak(utterance);
 }
 
-function TutorAvatar({ speaking, motion }: { speaking: boolean; motion: TutorMotion }) {
+function TutorAvatar({ speaking, motion, character }: { speaking: boolean; motion: TutorMotion; character: TutorCharacter }) {
+  const style = {
+    nova: { skin: "from-[#e2ad8d] to-[#bd7f64]", hair: "#172238", outfit: "from-white to-[#dceaf3]", label: "NOVA" },
+    atlas: { skin: "from-[#a66e51] to-[#744533]", hair: "#241c1a", outfit: "from-[#63c7b2] to-[#215f70]", label: "ATLAS" },
+    mira: { skin: "from-[#f1c5a5] to-[#d99a78]", hair: "#6f2e55", outfit: "from-[#fb8bb8] to-[#8b5cf6]", label: "MIRA" },
+    echo: { skin: "from-[#baf5f7] to-[#62c9d4]", hair: "#164e63", outfit: "from-[#22d3ee] to-[#334155]", label: "ECHO" },
+  }[character];
   return <div className={`relative mx-auto h-[310px] w-[230px] ${speaking ? "career-avatar-speaking" : `tutor-motion-${motion}`}`}>
     <div className="absolute inset-x-5 bottom-2 h-6 rounded-full bg-[#1688bd]/20 blur-xl" />
-    <div className="absolute left-1/2 top-6 h-40 w-36 -translate-x-1/2 rounded-[48%_48%_44%_44%] bg-gradient-to-b from-[#e2ad8d] to-[#bd7f64] shadow-[0_22px_45px_rgba(58,44,38,.2)]">
-      <div className="absolute -left-3 -right-3 -top-6 h-24 rounded-[50%_50%_34%_34%] bg-[#172238]" />
+    <div className={`absolute left-1/2 top-6 h-40 w-36 -translate-x-1/2 rounded-[48%_48%_44%_44%] bg-gradient-to-b ${style.skin} shadow-[0_22px_45px_rgba(58,44,38,.2)]`}>
+      <div className={`absolute -left-3 -right-3 -top-6 h-24 ${character === "atlas" ? "rounded-t-[42%] rounded-b-2xl" : character === "mira" ? "rounded-[50%_50%_28%_28%]" : "rounded-[50%_50%_34%_34%]"}`} style={{ background: style.hair }} />
       <span className="career-blink absolute left-5 top-[70px] h-2 w-3 rounded-full bg-[#172238]" /><span className="career-blink absolute right-5 top-[70px] h-2 w-3 rounded-full bg-[#172238]" />
       <span className={`absolute left-1/2 top-[113px] -translate-x-1/2 rounded-full bg-[#8d4f4f] transition-all ${speaking ? "h-3 w-5 career-talk" : "h-1.5 w-9"}`} />
+      {character === "echo" && <span className="absolute inset-2 rounded-[44%] border border-white/70 shadow-[0_0_22px_rgba(255,255,255,.75)]" />}
     </div>
-    <div className="absolute bottom-0 left-1/2 h-40 w-52 -translate-x-1/2 rounded-t-[72px] bg-gradient-to-b from-white to-[#dceaf3] shadow-[0_22px_45px_rgba(44,70,91,.18)]"><div className="absolute left-1/2 top-0 h-11 w-9 -translate-x-1/2 bg-[#bf8165]" /><div className="absolute left-1/2 top-16 -translate-x-1/2 rounded-full bg-[#2aa8df] px-4 py-2 text-[9px] font-black tracking-[.16em] text-white">CAREER AI</div></div>
+    <div className={`absolute bottom-0 left-1/2 h-40 w-52 -translate-x-1/2 rounded-t-[72px] bg-gradient-to-b ${style.outfit} shadow-[0_22px_45px_rgba(44,70,91,.18)]`}><div className={`absolute left-1/2 top-0 h-11 w-9 -translate-x-1/2 bg-gradient-to-b ${style.skin}`} /><div className="absolute left-1/2 top-16 -translate-x-1/2 rounded-full bg-white/85 px-4 py-2 text-[9px] font-black tracking-[.16em] text-[#17304a]">{style.label}</div></div>
+    {character === "echo" && <div className="absolute inset-0 rounded-full border border-dashed border-cyan-100/80" />}
     {speaking && <div className="absolute -bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-end gap-1 rounded-full border border-white bg-white/90 px-4 py-2 shadow-lg"><span className="career-wave h-2 w-1 rounded bg-[#2aa8df]" /><span className="career-wave h-5 w-1 rounded bg-[#2aa8df] [animation-delay:120ms]" /><span className="career-wave h-3 w-1 rounded bg-[#2aa8df] [animation-delay:240ms]" /><span className="career-wave h-6 w-1 rounded bg-[#2aa8df] [animation-delay:360ms]" /></div>}
   </div>;
 }
@@ -147,7 +157,7 @@ export function VideoTutor() {
           </div>
         </section>
 
-        <aside className={`career-guide-stage tutor-scene-${preferences.scene} relative m-3 flex min-h-[430px] flex-col overflow-hidden rounded-[28px] border border-[#a9d5ee] p-5 xl:ms-0`}><div className="absolute inset-0 career-grid-soft opacity-50" /><div className="relative flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.14em] text-[#1688bd]">{t("tutorOnline")}</span><span className="status-dot" /></div><div className="relative my-auto"><TutorAvatar speaking={busy} motion={preferences.motion} /></div><div className="relative rounded-[20px] border border-white/80 bg-white/75 p-4 shadow-lg backdrop-blur-xl"><p className="text-xs font-black text-[#142137]">{busy ? "Nova is speaking…" : "Ask Nova anything"}</p><p className="mt-1 text-xs leading-5 text-[#617187]">{answer || "I’ll explain the concept, show an example, and help you turn it into proof for your career."}</p></div></aside>
+        <aside className={`career-guide-stage tutor-scene-${preferences.scene} relative m-3 flex min-h-[430px] flex-col overflow-hidden rounded-[28px] border border-[#a9d5ee] p-5 xl:ms-0`}><div className="absolute inset-0 career-grid-soft opacity-50" /><div className="relative flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[.14em] text-[#1688bd]">{t("tutorOnline")}</span><span className="status-dot" /></div><div className="relative my-auto"><TutorAvatar speaking={busy} motion={preferences.motion} character={preferences.character} /></div><div className="relative rounded-[20px] border border-white/80 bg-white/75 p-4 shadow-lg backdrop-blur-xl"><p className="text-xs font-black text-[#142137]">{busy ? `${preferences.character === "nova" ? "Nova" : preferences.character === "atlas" ? "Atlas" : preferences.character === "mira" ? "Mira" : "Echo"} is speaking…` : "Ask your guide anything"}</p><p className="mt-1 text-xs leading-5 text-[#617187]">{answer || "I’ll explain the concept, show an example, and help you turn it into proof for your career."}</p></div></aside>
       </div>
     </section>
 
