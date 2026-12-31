@@ -1,77 +1,158 @@
 "use client";
 
 import Link from "next/link";
-import { BetaNotice } from "@/components/beta-notice";
+import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/logo";
 
-const features = [
-  { code: "01", icon: "⌁", title: "Resume intelligence", description: "Transform experience and projects into a structured map of your strongest career signals.", span: "lg:col-span-2", href: "/dashboard/resume" },
-  { code: "02", icon: "◎", title: "Gap radar", description: "Pinpoint the skills and proof your target role expects.", span: "", href: "/dashboard/analysis" },
-  { code: "03", icon: "↗", title: "Adaptive roadmap", description: "Get a focused plan that recalibrates around your goals, time, and progress.", span: "", href: "/dashboard/roadmap" },
-  { code: "04", icon: "▶", title: "Video AI Tutor", description: "Turn any missing skill into a guided lesson, example, and practice loop.", span: "lg:col-span-2", href: "/dashboard/teach" },
+const previewSteps = [
+  { label: "01 · Understand", title: "What does a product analyst actually do?", body: "A product analyst turns user behavior into decisions: what to build, what to improve, and how to measure whether it worked.", visual: "question" },
+  { label: "02 · Connect", title: "Your experience already contains signals", body: "Your dashboard project proves SQL and visualization. The missing evidence is experimentation and a clearly measured product outcome.", visual: "evidence" },
+  { label: "03 · Practice", title: "Build one portfolio-ready experiment", body: "Define a funnel, write an A/B test hypothesis, analyze a sample result, and present one recommendation in a concise case study.", visual: "practice" },
 ];
+
+const capabilities = [
+  { icon: "⌁", title: "Ask anything", body: "Start with any missing skill, interview question, or confusing job requirement." },
+  { icon: "↯", title: "Interrupt anytime", body: "Pause the explanation, ask a follow-up, and continue from the exact point you need." },
+  { icon: "◎", title: "Personal to your goal", body: "Every lesson connects back to your resume, target role, and strongest missing evidence." },
+  { icon: "↗", title: "Turn learning into proof", body: "Finish with a project, practice task, or resume bullet—not another forgotten video." },
+];
+
+const modules = [
+  ["01", "Resume", "Find the career evidence you already have."],
+  ["02", "Target role", "Translate a job description into real requirements."],
+  ["03", "Gap map", "See what is missing and what matters most."],
+  ["04", "AI Tutor", "Learn each gap through an interactive lesson."],
+];
+
+function speakPreview(step: number) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const item = previewSteps[step];
+  const utterance = new SpeechSynthesisUtterance(`${item.title}. ${item.body}`);
+  utterance.rate = 0.94;
+  utterance.pitch = 1.03;
+  window.speechSynthesis.speak(utterance);
+}
 
 export default function Home() {
   const { t } = useLanguage();
-  const steps = [["01", t("step1"), t("step1Body")], ["02", t("step2"), t("step2Body")], ["03", t("step3"), t("step3Body")]];
-  return <main className="tech-page min-h-screen overflow-hidden text-white">
-    <BetaNotice />
-    <nav className="shell relative z-30 flex h-20 items-center justify-between border-b border-white/[.07]">
-      <Logo inverse />
-      <div className="hidden items-center gap-8 text-sm font-semibold text-slate-400 md:flex">
-        <a href="#how" className="transition hover:text-white">{t("how")}</a>
-        <a href="#features" className="transition hover:text-white">{t("workspace")}</a>
-        <a href="#mission" className="transition hover:text-white">{t("why")}</a>
-        <Link href="/pricing" className="transition hover:text-white">Pricing</Link>
-      </div>
-      <div className="flex items-center gap-2"><div className="hidden sm:block"><LanguageSwitcher dark compact /></div><Link className="hidden text-sm font-bold text-slate-300 transition hover:text-white lg:block" href="/login">{t("login")}</Link><Link className="tech-button min-h-10 px-4 text-sm" href="/pricing"><span className="sm:hidden">Subscribe</span><span className="hidden sm:inline">Subscribe · $9/mo</span> <span>→</span></Link></div>
-    </nav>
+  const [activeStep, setActiveStep] = useState(0);
+  const [speaking, setSpeaking] = useState(false);
+  const lesson = previewSteps[activeStep];
 
-    <section className="shell relative z-10 grid min-h-[720px] items-center gap-16 py-20 lg:grid-cols-[1.03fr_.97fr] lg:py-24">
-      <div className="hero-orb -left-72 -top-40 bg-[#5b5ff7]/25" />
-      <div className="hero-orb -right-64 top-10 bg-[#16d9e3]/15" />
-      <div className="relative">
-        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[.06] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.18em] text-cyan-300"><span className="status-dot" /> {t("online")}</div>
-        <h1 className="display max-w-3xl text-5xl font-black leading-[.96] tracking-[-.06em] sm:text-6xl lg:text-[5.25rem]">{t("hero1")}<br /><span className="tech-gradient-text">{t("hero2")}</span></h1>
-        <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">{t("heroBody")}</p>
-        <div className="mt-9 flex flex-wrap gap-3"><Link className="tech-button" href="/signup">{t("analyze")} <span>↗</span></Link><Link className="tech-button-secondary" href="/pricing"><span className="text-cyan-300">✦</span> View plans</Link><a className="tech-button-secondary" href="#how"><span className="text-cyan-300">▶</span> {t("seeHow")}</a></div>
-        <div className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4 text-center sm:text-left">
-          {[["06",t("aiModules")],["100%",t("freeBeta")],["24/7",t("guidance")]].map(([value,label])=><div key={label} className="px-3 first:pl-0"><b className="block text-lg text-white">{value}</b><span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</span></div>)}
+  useEffect(() => () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, []);
+
+  function toggleSpeech() {
+    if (!("speechSynthesis" in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    speakPreview(activeStep);
+    setSpeaking(true);
+    const timer = window.setInterval(() => {
+      if (!window.speechSynthesis.speaking) {
+        setSpeaking(false);
+        window.clearInterval(timer);
+      }
+    }, 250);
+  }
+
+  function chooseStep(index: number) {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSpeaking(false);
+    setActiveStep(index);
+  }
+
+  return (
+    <main className="vt-page min-h-screen overflow-hidden text-[#12121a]">
+      <div className="border-b border-[#15151d]/10 bg-[#15151d] px-4 py-2.5 text-center text-xs font-bold text-white sm:text-sm">
+        <span className="me-2 inline-block h-2 w-2 rounded-full bg-[#78e7dd]" />{t("beta")} · No payment required to explore the demo
+      </div>
+
+      <nav className="vt-shell relative z-40 flex h-[76px] items-center justify-between">
+        <Logo />
+        <div className="hidden items-center gap-8 text-sm font-bold text-[#4c4b58] md:flex">
+          <a href="#experience" className="transition hover:text-[#7857e8]">Experience</a>
+          <a href="#how" className="transition hover:text-[#7857e8]">How it works</a>
+          <a href="#features" className="transition hover:text-[#7857e8]">Features</a>
+          <Link href="/pricing" className="transition hover:text-[#7857e8]">Pricing</Link>
         </div>
-      </div>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="hidden sm:block"><LanguageSwitcher compact /></div>
+          <Link href="/login" className="hidden px-2 text-sm font-extrabold text-[#33323d] lg:block">{t("login")}</Link>
+          <Link href="/signup" className="vt-button vt-button-dark min-h-10 px-4 text-sm sm:px-5">Start free <span>↗</span></Link>
+        </div>
+      </nav>
 
-      <div className="relative mx-auto w-full max-w-[590px]">
-        <div className="absolute inset-8 rounded-full bg-cyan-400/20 blur-[90px]" />
-        <div className="tech-panel relative overflow-hidden p-1.5">
-          <div className="flex items-center justify-between border-b border-white/[.08] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500"><div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-[#ff668c]" /><span className="h-2 w-2 rounded-full bg-[#ffc85c]" /><span className="h-2 w-2 rounded-full bg-[#35e6c4]" /></div><span>{t("tutorLive")}</span><span className="text-cyan-300">●</span></div>
-          <div className="grid min-h-[390px] sm:grid-cols-[.36fr_.64fr]">
-            <div className="relative flex flex-col items-center justify-between overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_50%_40%,rgba(34,211,238,.16),transparent_58%)] p-5 sm:border-b-0 sm:border-r">
-              <div className="absolute inset-0 tech-grid opacity-20" /><span className="relative self-start text-[9px] font-black uppercase tracking-widest text-cyan-300">{t("tutorOnline")}</span>
-              <div className="relative h-44 w-36"><div className="absolute left-1/2 top-3 h-20 w-16 -translate-x-1/2 rounded-[44%] bg-[#e1b397]"><div className="absolute -left-1 -right-1 -top-1 h-9 rounded-[50%_50%_30%_30%] bg-[#18223b]" /><div className="absolute left-3 right-3 top-9 flex justify-between"><span className="h-1.5 w-1.5 rounded-full bg-[#172036]" /><span className="h-1.5 w-1.5 rounded-full bg-[#172036]" /></div></div><div className="absolute bottom-1 left-1/2 h-20 w-28 -translate-x-1/2 rounded-t-[40px] bg-gradient-to-b from-[#5968dc] to-[#293467]" /><div className="absolute inset-0 rounded-full border border-dashed border-cyan-300/20" /></div>
-              <div className="relative flex items-end gap-1 rounded-full border border-cyan-300/20 bg-cyan-300/[.06] px-3 py-2"><span className="h-2 w-1 animate-pulse rounded bg-cyan-300" /><span className="h-4 w-1 animate-pulse rounded bg-cyan-300 [animation-delay:120ms]" /><span className="h-3 w-1 animate-pulse rounded bg-cyan-300 [animation-delay:240ms]" /><span className="h-5 w-1 animate-pulse rounded bg-cyan-300 [animation-delay:360ms]" /></div>
-            </div>
-            <div className="relative flex flex-col bg-[#edf4ff] p-6 text-[#10182e]"><div className="absolute inset-0 bg-[linear-gradient(rgba(88,101,242,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(88,101,242,.06)_1px,transparent_1px)] bg-[size:26px_26px]" /><div className="relative flex items-center justify-between text-[9px] font-black uppercase tracking-widest text-[#5865f2]"><span>{t("board")}</span><span className="text-[#8491aa]">02 / 06</span></div><div className="relative my-auto"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#10182e] font-mono text-xs font-black text-cyan-300">02</span><h2 className="mt-4 text-2xl font-black tracking-tight">How RAG works</h2><p className="mt-3 text-sm leading-6 text-[#4b5870]">Retrieval finds the right context before the model generates an answer.</p><div className="mt-5 flex items-center gap-2 text-[10px] font-bold"><span className="rounded-lg bg-white px-2.5 py-2 shadow-sm">User query</span><span>→</span><span className="rounded-lg bg-[#dfe4ff] px-2.5 py-2">Retrieve</span><span>→</span><span className="rounded-lg bg-[#d6f7fa] px-2.5 py-2">Generate</span></div></div><div className="relative h-1 overflow-hidden rounded bg-[#d6deed]"><div className="h-full w-1/3 bg-gradient-to-r from-[#5865f2] to-[#22d3ee]" /></div></div>
+      <section className="vt-shell relative grid items-center gap-10 pb-20 pt-12 lg:min-h-[760px] lg:grid-cols-[.82fr_1.18fr] lg:gap-14 lg:pb-28 lg:pt-20">
+        <div className="vt-glow vt-glow-cyan -left-72 top-0" />
+        <div className="vt-glow vt-glow-purple right-[-330px] top-[-120px]" />
+        <div className="relative z-10 min-w-0">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#6e58d6]/20 bg-white/70 px-3 py-1.5 text-[11px] font-black uppercase tracking-[.14em] text-[#6e58d6] shadow-sm backdrop-blur"><span className="h-2 w-2 rounded-full bg-[#7b5ce4]" /> Live career learning</div>
+          <h1 className="vt-display max-w-2xl text-[3.4rem] leading-[.94] tracking-[-.055em] sm:text-[4.6rem] lg:text-[5.4rem]">Your dream role.<br /><span className="vt-gradient-text">Explained.</span><br />Practiced.<span className="block sm:inline"> Proven.</span></h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-[#5c5a67]">Upload your resume, choose a target job, and learn every missing skill with a tutor that explains, listens, and adapts to you.</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/signup" className="vt-button vt-button-primary">Build my career plan <span>↗</span></Link>
+            <a href="#experience" className="vt-button vt-button-quiet"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e8e0ff] text-[10px] text-[#694bd0]">▶</span> See the experience</a>
           </div>
-          <div className="flex items-center gap-2 border-t border-white/10 p-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-violet-400 text-xs text-[#07101c]">▶</span><div className="flex-1 rounded-xl border border-white/10 bg-white/[.05] px-4 py-2.5 text-xs text-slate-500">{t("askPlaceholder")}</div><span className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-3 py-2.5 text-xs font-bold text-cyan-300">{t("ask")}</span></div>
+          <p className="mt-5 flex items-center gap-2 text-xs font-bold text-[#777481]"><span className="text-[#6e58d6]">✦</span> Free public beta · browser voice · no video API cost</p>
         </div>
-        <div className="absolute -left-5 top-24 hidden rounded-xl border border-violet-300/20 bg-[#11162b]/90 px-3 py-2 text-[10px] font-bold text-violet-200 shadow-xl backdrop-blur md:block">◉ {t("voiceQuestion")}</div>
-        <div className="absolute -right-5 bottom-24 hidden rounded-xl border border-cyan-300/20 bg-[#11162b]/90 px-3 py-2 text-[10px] font-bold text-cyan-200 shadow-xl backdrop-blur md:block">{t("tutor247")} ↗</div>
-      </div>
-    </section>
 
-    <section id="how" className="relative z-10 border-y border-white/[.07] bg-white/[.018] py-24 lg:py-32">
-      <div className="shell"><div className="mx-auto max-w-3xl text-center"><p className="tech-label text-cyan-300">{t("loopLabel")}</p><h2 className="mt-4 text-4xl font-black tracking-[-.04em] sm:text-5xl">{t("loopTitle")}</h2><p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">{t("loopBody")}</p></div><div className="relative mt-16 grid gap-4 lg:grid-cols-3">{steps.map(([number,title,description],index)=><article key={number} className="tech-panel group relative p-7"><div className="absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/0 to-transparent transition group-hover:via-cyan-300/70" /><div className="flex items-center justify-between"><span className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[.04] font-mono text-xs font-bold text-cyan-300">{number}</span><span className="text-xs text-slate-700">0{index + 1} / 03</span></div><h3 className="mt-8 text-xl font-bold">{title}</h3><p className="mt-3 leading-7 text-slate-400">{description}</p></article>)}</div></div>
-    </section>
+        <div id="experience" className="relative z-10 mx-auto w-full min-w-0 max-w-[760px] scroll-mt-24">
+          <div className="vt-player relative overflow-hidden rounded-[34px] border border-white/80 bg-[#ddd6ff] p-2 shadow-[0_35px_90px_rgba(89,71,145,.22)] sm:rounded-[42px] sm:p-3">
+            <div className="relative min-h-[500px] overflow-hidden rounded-[27px] bg-[linear-gradient(135deg,#f7f5ff_0%,#e5f9fa_54%,#d8cdfc_100%)] sm:min-h-[560px] sm:rounded-[33px]">
+              <div className="vt-player-grid absolute inset-0 opacity-55" />
+              <div className="relative flex items-center justify-between p-5 sm:p-7"><span className="rounded-full border border-white/90 bg-white/70 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.15em] text-[#6650bd] shadow-sm">Interactive lesson</span><span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[.12em] text-[#5a5970]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#26b7a6]" /> Nova is live</span></div>
 
-    <section id="features" className="shell relative z-10 py-24 lg:py-32">
-      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p className="tech-label text-violet-300">{t("operating")}</p><h2 className="mt-4 max-w-2xl text-4xl font-black tracking-[-.04em] sm:text-5xl">{t("oneWorkspace")}<br /><span className="text-slate-500">{t("everyMove")}</span></h2></div><p className="max-w-sm leading-7 text-slate-400">{t("loopBody")}</p></div>
-      <div className="mt-14 grid gap-4 lg:grid-cols-3">{features.map((feature)=><Link key={feature.title} href={feature.href} aria-label={`Open ${feature.title}`} className={`tech-panel group min-h-64 overflow-hidden p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/30 ${feature.span}`}><div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/0 blur-3xl transition group-hover:bg-violet-500/20" /><div className="relative flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan-300/20 bg-cyan-300/[.07] text-lg text-cyan-300">{feature.icon}</span><span className="font-mono text-[10px] tracking-widest text-slate-600">MODULE_{feature.code}</span></div><h3 className="relative mt-8 text-2xl font-bold">{feature.title}</h3><p className="relative mt-3 max-w-lg leading-7 text-slate-400">{feature.description}</p><span className="relative mt-7 inline-flex text-sm font-bold text-cyan-300">Open module ↗</span></Link>)}</div>
-    </section>
+              <div className="relative grid gap-5 px-5 pb-24 sm:px-7 md:grid-cols-[1fr_190px] md:items-center">
+                <div className="rounded-[25px] border border-white bg-white/82 p-6 shadow-[0_24px_55px_rgba(79,70,115,.12)] backdrop-blur-xl sm:p-8">
+                  <div className="flex items-center justify-between gap-3"><span className="text-[10px] font-black uppercase tracking-[.14em] text-[#7057d2]">{lesson.label}</span><span className="text-[10px] font-bold text-[#918da0]">{activeStep + 1} / {previewSteps.length}</span></div>
+                  <h2 className="mt-8 text-2xl font-black leading-tight tracking-[-.035em] text-[#171622] sm:text-3xl">{lesson.title}</h2>
+                  <p className="mt-4 text-sm leading-7 text-[#5e5b69]">{lesson.body}</p>
+                  <div className="mt-7 min-h-24 rounded-2xl bg-[#f5f3fb] p-4">
+                    {lesson.visual === "question" && <div className="flex h-16 items-center justify-center gap-2 text-xs font-black text-[#514d5d]"><span className="rounded-xl bg-white px-3 py-2 shadow-sm">User behavior</span><span>→</span><span className="rounded-xl bg-[#e2dbff] px-3 py-2">Insight</span><span>→</span><span className="rounded-xl bg-[#d6f5f2] px-3 py-2">Decision</span></div>}
+                    {lesson.visual === "evidence" && <div className="grid grid-cols-3 gap-2 text-center text-[10px] font-black"><span className="rounded-xl bg-white p-3 text-[#4f4c59]">SQL<br /><b className="text-[#29a996]">Strong</b></span><span className="rounded-xl bg-white p-3 text-[#4f4c59]">Dashboards<br /><b className="text-[#29a996]">Strong</b></span><span className="rounded-xl bg-white p-3 text-[#4f4c59]">A/B testing<br /><b className="text-[#e48656]">Build next</b></span></div>}
+                    {lesson.visual === "practice" && <div className="space-y-2 text-xs font-bold text-[#55515f]"><div className="flex items-center gap-2"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#7657dc] text-white">1</span> Define one product funnel</div><div className="flex items-center gap-2"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#7657dc] text-white">2</span> Test one measurable hypothesis</div><div className="flex items-center gap-2"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#7657dc] text-white">3</span> Publish the evidence</div></div>}
+                  </div>
+                </div>
 
-    <section id="mission" className="shell relative z-10 pb-24 lg:pb-32"><div className="tech-panel overflow-hidden px-7 py-16 text-center sm:px-14 lg:py-20"><div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(34,211,238,.2),transparent_45%)]" /><div className="absolute inset-0 tech-grid opacity-40" /><div className="relative"><p className="tech-label text-cyan-300">{t("operating")}</p><h2 className="mx-auto mt-5 max-w-4xl text-4xl font-black tracking-[-.05em] sm:text-5xl lg:text-6xl">{t("proofTitle")}</h2><p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">{t("proofBody")}</p><Link href="/signup" className="tech-button mt-9">{t("buildSystem")} <span>↗</span></Link></div></div></section>
+                <div className="relative mx-auto hidden h-[330px] w-[180px] md:block">
+                  <div className="absolute inset-x-3 bottom-4 h-8 rounded-full bg-[#5c4c90]/20 blur-xl" />
+                  <div className={`vt-avatar absolute inset-x-0 top-2 h-[295px] ${speaking ? "vt-avatar-speaking" : ""}`}>
+                    <div className="absolute left-1/2 top-7 h-[126px] w-[110px] -translate-x-1/2 rounded-[48%_48%_43%_43%] bg-gradient-to-b from-[#e8b08f] to-[#bd8068] shadow-xl"><div className="absolute -left-2 -right-2 -top-5 h-16 rounded-[54%_54%_30%_30%] bg-[#23213a]" /><span className="career-blink absolute left-7 top-[60px] h-2 w-2.5 rounded-full bg-[#262239]" /><span className="career-blink absolute right-7 top-[60px] h-2 w-2.5 rounded-full bg-[#262239]" /><span className={`absolute left-1/2 top-[92px] -translate-x-1/2 rounded-full bg-[#934f58] ${speaking ? "career-talk h-3 w-5" : "h-1.5 w-7"}`} /></div>
+                    <div className="absolute bottom-0 left-1/2 h-[155px] w-[165px] -translate-x-1/2 rounded-t-[65px] bg-gradient-to-b from-[#6d5bd0] to-[#2e2959] shadow-xl"><span className="absolute left-1/2 top-16 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1.5 text-[9px] font-black tracking-[.15em] text-[#4d3ca8]">NOVA</span></div>
+                  </div>
+                </div>
+              </div>
 
-    <footer className="border-t border-white/[.07] py-8"><div className="shell flex flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row"><Logo inverse /><div className="flex items-center gap-5"><Link href="/pricing" className="transition hover:text-white">Pricing</Link><p>© 2026 CareerTutor AI · Public beta</p></div></div></footer>
-  </main>;
+              <div className="absolute inset-x-4 bottom-4 rounded-[22px] border border-white bg-white/88 p-2 shadow-[0_18px_45px_rgba(67,55,110,.16)] backdrop-blur-xl sm:inset-x-7 sm:bottom-7"><div className="flex items-center gap-2"><button type="button" onClick={toggleSpeech} aria-label={speaking ? "Mute preview" : "Hear lesson preview"} className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl font-black transition ${speaking ? "bg-[#181623] text-white" : "bg-[#eee9ff] text-[#694dcc]"}`}>{speaking ? "Ⅱ" : "▶"}</button><div className="hidden min-w-0 flex-1 px-2 sm:block"><p className="truncate text-xs font-black text-[#302e39]">{speaking ? "Nova is explaining this step…" : "Play this interactive lesson"}</p><p className="mt-0.5 truncate text-[10px] text-[#85818e]">You can interrupt and ask a question anytime</p></div><div className="ms-auto flex gap-1.5">{previewSteps.map((step, index) => <button type="button" key={step.label} onClick={() => chooseStep(index)} aria-label={`Open lesson step ${index + 1}`} aria-current={activeStep === index ? "step" : undefined} className={`h-2.5 rounded-full transition-all ${activeStep === index ? "w-8 bg-[#7358d5]" : "w-2.5 bg-[#cfccd6] hover:bg-[#9e97b5]"}`} />)}</div></div></div>
+            </div>
+          </div>
+          <div className="absolute -left-5 top-36 hidden rounded-2xl border border-white bg-white/90 px-4 py-3 text-xs font-extrabold text-[#4f4963] shadow-xl backdrop-blur lg:block">◉ Ask by voice</div>
+          <div className="absolute -right-4 bottom-28 hidden rounded-2xl border border-white bg-white/90 px-4 py-3 text-xs font-extrabold text-[#4f4963] shadow-xl backdrop-blur lg:block">↯ Interrupt anytime</div>
+        </div>
+      </section>
+
+      <section id="how" className="border-y border-[#17151f]/8 bg-white/72 py-24 sm:py-32"><div className="vt-shell"><div className="mx-auto max-w-3xl text-center"><p className="vt-eyebrow">Learning that responds</p><h2 className="vt-display mt-4 text-4xl leading-tight tracking-[-.04em] sm:text-6xl">Not another course.<br /><span className="text-[#7a5bd8]">A conversation that teaches.</span></h2><p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#65616d]">CareerTutor turns your real career gap into an explanation, lets you stop whenever something is unclear, then gives you a way to prove the skill.</p></div>
+        <div className="mt-16 grid gap-5 lg:grid-cols-2"><article className="vt-soft-card relative min-h-[440px] overflow-hidden p-7 sm:p-10"><p className="vt-eyebrow">Real-time interaction</p><h3 className="mt-4 max-w-md text-3xl font-black tracking-[-.035em] sm:text-4xl">Pause. Ask why. Try again.</h3><p className="mt-4 max-w-lg leading-7 text-[#686470]">The lesson does not keep running past you. Ask for a simpler explanation, another example, or a practice question.</p><div className="absolute inset-x-7 bottom-7 rounded-[26px] border border-white bg-white/80 p-5 shadow-xl backdrop-blur sm:inset-x-10"><div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#ede7ff] text-[#7053d3]">◉</span><div><b className="text-sm">“Can you explain that with my project?”</b><p className="mt-1 text-xs text-[#817d88]">Nova pauses and rebuilds the example around your experience.</p></div></div></div></article>
+        <article className="relative min-h-[440px] overflow-hidden rounded-[34px] bg-[#17151f] p-7 text-white shadow-[0_30px_70px_rgba(22,19,36,.16)] sm:p-10"><p className="vt-eyebrow text-[#9eece4]">Career context</p><h3 className="mt-4 max-w-md text-3xl font-black tracking-[-.035em] sm:text-4xl">It remembers what you are working toward.</h3><p className="mt-4 max-w-lg leading-7 text-[#aaa6b2]">Your target job shapes the examples, the depth, and the proof you build next.</p><div className="mt-10 grid gap-2.5 text-sm font-bold"><div className="rounded-2xl border border-white/10 bg-white/[.06] p-4"><span className="me-3 text-[#9eece4]">01</span> Target role requirements</div><div className="rounded-2xl border border-white/10 bg-white/[.06] p-4"><span className="me-3 text-[#c5b3ff]">02</span> Resume evidence and missing skills</div><div className="rounded-2xl border border-white/10 bg-white/[.06] p-4"><span className="me-3 text-[#f5c9a6]">03</span> Learning progress and next action</div></div></article></div>
+      </div></section>
+
+      <section id="features" className="vt-shell py-24 sm:py-32"><div className="flex flex-col justify-between gap-7 md:flex-row md:items-end"><div><p className="vt-eyebrow">One adaptive workspace</p><h2 className="vt-display mt-4 max-w-3xl text-4xl leading-tight tracking-[-.04em] sm:text-6xl">From “I’m not qualified”<br />to “here’s the proof.”</h2></div><p className="max-w-sm leading-7 text-[#6d6974]">Every part of the product works toward one outcome: helping you become more credible for the role you want.</p></div>
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{capabilities.map((item, index) => <article key={item.title} className="group rounded-[28px] border border-[#1d1928]/10 bg-white/65 p-6 shadow-[0_18px_45px_rgba(47,37,81,.06)] transition hover:-translate-y-1 hover:bg-white"><div className={`grid h-12 w-12 place-items-center rounded-2xl text-lg ${index % 2 ? "bg-[#dff6f3] text-[#188f82]" : "bg-[#ece6ff] text-[#6f52cf]"}`}>{item.icon}</div><h3 className="mt-7 text-xl font-black">{item.title}</h3><p className="mt-3 text-sm leading-6 text-[#6d6975]">{item.body}</p></article>)}</div>
+      </section>
+
+      <section className="bg-[#17151f] py-24 text-white sm:py-32"><div className="vt-shell"><div className="mx-auto max-w-3xl text-center"><p className="vt-eyebrow text-[#9eece4]">How CareerTutor thinks</p><h2 className="vt-display mt-4 text-4xl tracking-[-.04em] sm:text-6xl">One question becomes<br />career momentum.</h2></div><div className="relative mt-16 grid gap-3 lg:grid-cols-4">{modules.map(([number, title, body], index) => <article key={number} className="relative rounded-[26px] border border-white/10 bg-white/[.055] p-6"><span className="font-mono text-xs font-bold text-[#a998e4]">{number}</span><h3 className="mt-9 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-[#aaa6b3]">{body}</p>{index < modules.length - 1 && <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-[#9eece4] text-xs font-black text-[#17151f] lg:grid">→</span>}</article>)}</div><div className="mt-10 text-center"><Link href="/signup" className="vt-button bg-[#9eece4] text-[#17151f] shadow-[0_15px_35px_rgba(158,236,228,.14)]">Try the complete flow <span>↗</span></Link></div></div></section>
+
+      <section className="vt-shell py-20 sm:py-28"><div className="relative overflow-hidden rounded-[38px] bg-[linear-gradient(115deg,#7658da,#966ce8_48%,#78d8d1)] px-7 py-16 text-center text-white shadow-[0_35px_80px_rgba(105,81,183,.22)] sm:px-12 sm:py-24"><div className="absolute -left-20 -top-24 h-64 w-64 rounded-full border border-white/20" /><div className="absolute -bottom-36 -right-16 h-80 w-80 rounded-full border border-white/20" /><div className="relative"><p className="text-xs font-black uppercase tracking-[.16em] text-white/70">Your next role starts with one honest step</p><h2 className="vt-display mx-auto mt-5 max-w-4xl text-4xl leading-tight tracking-[-.04em] sm:text-6xl">Find the gap. Learn the skill. Show the proof.</h2><p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/80">Start free during public beta. You can explore the full interface before connecting any paid AI service.</p><div className="mt-9 flex flex-wrap justify-center gap-3"><Link href="/signup" className="vt-button bg-white text-[#5d45b6]">Start free <span>↗</span></Link><Link href="/pricing" className="vt-button border border-white/30 bg-white/10 text-white backdrop-blur">See plans</Link></div></div></div></section>
+
+      <footer className="border-t border-[#17151f]/10 bg-white/60 py-9"><div className="vt-shell flex flex-col items-center justify-between gap-5 text-sm text-[#77737e] sm:flex-row"><Logo /><div className="flex flex-wrap justify-center gap-6"><Link href="/dashboard/teach" className="font-bold hover:text-[#6f52cf]">AI Tutor</Link><Link href="/pricing" className="font-bold hover:text-[#6f52cf]">Pricing</Link><Link href="/login" className="font-bold hover:text-[#6f52cf]">Sign in</Link></div><p>© 2026 CareerTutor AI</p></div></footer>
+    </main>
+  );
 }
