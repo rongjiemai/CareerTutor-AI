@@ -99,7 +99,7 @@ export default function Home() {
           <p className="mt-7 max-w-xl text-lg leading-8 text-[#5c5a67]">Upload your resume, choose a target job, and learn every missing skill with a tutor that explains, listens, and adapts to you.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/signup" className="vt-button vt-button-primary">Build my career plan <span>↗</span></Link>
-            <a href="#experience" className="vt-button vt-button-quiet"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e8e0ff] text-[10px] text-[#694bd0]">▶</span> See the experience</a>
+            <Link href="/tutor-demo" className="vt-button vt-button-quiet"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e8e0ff] text-[10px] text-[#694bd0]">▶</span> Try the live tutor</Link>
           </div>
           <p className="mt-5 flex items-center gap-2 text-xs font-bold text-[#777481]"><span className="text-[#6e58d6]">✦</span> Free public beta · browser voice · no video API cost</p>
         </div>
