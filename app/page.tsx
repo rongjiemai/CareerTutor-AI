@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/logo";
+import { CareerVideoGallery } from "@/components/career-video-gallery";
 
 const previewSteps = [
   { label: "01 · Understand", title: "What does a product analyst actually do?", body: "A product analyst turns user behavior into decisions: what to build, what to improve, and how to measure whether it worked.", visual: "question" },
@@ -79,6 +80,7 @@ export default function Home() {
         <Logo />
         <div className="hidden items-center gap-8 text-sm font-bold text-[#4c4b58] md:flex">
           <a href="#experience" className="transition hover:text-[#7857e8]">Experience</a>
+          <a href="#video-lessons" className="transition hover:text-[#7857e8]">Videos</a>
           <a href="#how" className="transition hover:text-[#7857e8]">How it works</a>
           <a href="#features" className="transition hover:text-[#7857e8]">Features</a>
           <Link href="/pricing" className="transition hover:text-[#7857e8]">Pricing</Link>
@@ -138,6 +140,8 @@ export default function Home() {
           <div className="absolute -right-4 bottom-28 hidden rounded-2xl border border-white bg-white/90 px-4 py-3 text-xs font-extrabold text-[#4f4963] shadow-xl backdrop-blur lg:block">↯ Interrupt anytime</div>
         </div>
       </section>
+
+      <CareerVideoGallery />
 
       <section id="how" className="border-y border-[#17151f]/8 bg-white/72 py-24 sm:py-32"><div className="vt-shell"><div className="mx-auto max-w-3xl text-center"><p className="vt-eyebrow">Learning that responds</p><h2 className="vt-display mt-4 text-4xl leading-tight tracking-[-.04em] sm:text-6xl">Not another course.<br /><span className="text-[#7a5bd8]">A conversation that teaches.</span></h2><p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#65616d]">CareerTutor turns your real career gap into an explanation, lets you stop whenever something is unclear, then gives you a way to prove the skill.</p></div>
         <div className="mt-16 grid gap-5 lg:grid-cols-2"><article className="vt-soft-card relative min-h-[440px] overflow-hidden p-7 sm:p-10"><p className="vt-eyebrow">Real-time interaction</p><h3 className="mt-4 max-w-md text-3xl font-black tracking-[-.035em] sm:text-4xl">Pause. Ask why. Try again.</h3><p className="mt-4 max-w-lg leading-7 text-[#686470]">The lesson does not keep running past you. Ask for a simpler explanation, another example, or a practice question.</p><div className="absolute inset-x-7 bottom-7 rounded-[26px] border border-white bg-white/80 p-5 shadow-xl backdrop-blur sm:inset-x-10"><div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#ede7ff] text-[#7053d3]">◉</span><div><b className="text-sm">“Can you explain that with my project?”</b><p className="mt-1 text-xs text-[#817d88]">Nova pauses and rebuilds the example around your experience.</p></div></div></div></article>
